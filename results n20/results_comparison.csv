@@ -1,0 +1,8 @@
+instance,type,n,inst_id,paper_makespan,hybrid_makespan,improvement_pct,hybrid_ref_cost,feasible,runtime
+singlecenter-63-n20,default,20,63,487.7295,564.9104,-15.82,552.2471,True,0.0211
+singlecenter-62-n20,default,20,62,361.4937,390.1647,-7.93,367.1431,True,0.0204
+singlecenter-61-n20,default,20,61,403.1834,456.4661,-13.22,449.9488,True,0.0198
+singlecenter-65-n20,default,20,65,397.6683,391.0902,1.65,365.8772,True,0.0222
+singlecenter-64-n20,default,20,64,485.7648,521.0519,-7.26,518.6521,False,0.0211
+
+ORTALAMA,,,,427.1679,464.7367,-8.79,,,

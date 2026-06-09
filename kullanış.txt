@@ -1,0 +1,84 @@
+GEREKSİNİMLER
+  pip install -r requirements.txt
+
+KONFİGÜRASYON
+  Tüm parametreler config.py dosyasinda merkezi olarak tanimlidir.
+  DOCX güncellenince sadece config.py'deki değerler değiştirilir.
+  Örnek parametreler:
+    MAX_ITERATIONS, INITIAL_TEMPERATURE, COOLING_RATE, NUM_RESTARTS
+    PAPER_SA_ALPHA, PAPER_SA_THETA, PAPER_MAX_NO_IMPROVE
+    Q_MULTIPLIER, DATA_DIR_NAME, BASELINE_DIR_NAME, OUTPUT_DIR_NAME
+
+SCRIPT'LER
+
+1. run_all.py (KARŞILAŞTIRMA: Paper Algorithm vs Hybrid IG-SA)
+   - paper_singlecenter.py çiktişini (baseline/paper_experiment_results.csv) baseline olarak kullanir
+   - Hybrid IG-SA (tdtl_solver.py) ile karşilaştirir
+   - DP ile ilgili tüm kod kaldirildi
+   - Flagler:
+     --plot-dir DİZİN        Çikti dizini (varsayilan: results/)
+     --node N [N ...]        Sadece belirtilen n değerlerini çaliştir (örn: --node 5 10 20)
+     --baseline-dir DİZİN    Paper baseline CSV'in bulunduğu dizin (varsayilan: baseline/)
+     --no-plot               Grafik oluşturmayi devre dişi birak (varsayilan: grafikler oluşur)
+   - Çiktilar:
+     results/results_comparison.csv      Makespan karşilaştirmasi (paper_makespan, hybrid_makespan, improvement)
+     results/experiment_results.csv      Rota detaylari (Baseline_Paper + Hybrid_IG_SA satirlari)
+     results/*_hybrid_solution.png       Hybrid çözüm grafiği
+     results/*_hybrid_convergence.png    Hybrid yakinsama grafiği
+     results/*_comparison.png            Paper vs Hybrid karşilaştirma (yan yana)
+
+2. run_git2_format.py
+   - Tüm instance'lari çaliştirir, baseline yoksa TSP baseline kullanir
+   - Flagler:
+     --plot                  Grafikleri oluşturur
+     --plot-dir DİZİN        Çikti dizini (varsayilan: results/)
+   - Çiktilar:
+     results/experiment_results.csv       Tüm sonuçlar (Baseline + Hybrid)
+     results/multi_run_summary.csv        n'e göre özet istatistikler
+     results/*_comparison.png             Baseline vs Hybrid karşilaştirma
+     results/*_solution.png               Hybrid çözüm grafiği
+     results/*_convergence.png            Yakinsama grafiği
+
+PARAMETRE DEĞİŞTİRME
+  Örn: config.py'de MAX_ITERATIONS = 500 yap, tüm scriptler etkilenir.
+
+ÖRNEK KULLANIMLAR
+
+   python paper_singlecenter.py --node 5              # önce paper baseline oluştur
+   python run_all.py --node 5                          # sonra karşilaştir (grafikler otomatik oluşur)
+   python run_all.py --node 5 --no-plot                # grafik olmadan
+   python run_all.py --node 5 10 20
+   python run_all.py --plot-dir karsilastirma --node 50
+
+   python run_git2_format.py
+   python run_git2_format.py --plot
+
+3. paper_singlecenter.py (Gonzalez-R et al. 2020 paper implementation)
+   - Bivektör (π_s, π_t) kodlamasi ile IG+SA algoritmasi
+   - Başlangiç çözümü: 2-opt TSP + Dijkstra (Algorithm 2)
+   - Lokal arama: Local_search_in_t (Algorithm 3) + Combined_Local_Search (Algorithm 4)
+   - SA: T0=(sum(truck_times)+sum(drone_times))/n × θ, α=0.995, 50 iter no-improve durdurma
+   - Flagler:
+     --plot-dir DİZİN        Çikti dizini (varsayilan: baseline/)
+     --node N [N ...]        Sadece belirtilen n değerlerini çaliştir (örn: --node 5 20)
+     --no-plot               Grafik oluşturmayi devre dişi birak (varsayilan: grafikler oluşur)
+   - Çiktilar (varsayilan baseline/):
+     baseline/paper_results_comparison.csv      Makespan ve objektif değerler
+     baseline/paper_experiment_results.csv      Pi_s, Pi_t bivektör çiktisi
+      baseline/*_paper_solution.png              Çözüm grafiği (--no-plot ile kapatilir)
+      baseline/*_paper_convergence.png           Yakinsama grafiği (--no-plot ile kapatilir)
+   - Tamamen bağimsiz (parser.py/tdtl_solver.py/evaluator.py import etmez)
+
+   python paper_singlecenter.py
+   python paper_singlecenter.py --node 5
+   python paper_singlecenter.py --no-plot
+   python paper_singlecenter.py --plot-dir grafikler --node 10
+   python paper_singlecenter.py --node 5 10 20
+
+
+   ### BURAYA DİKKAT ###
+    Öncelikle paper_singlecenter scriptini çalıştırın
+    Sonrasında run_all scriptini çalıştırın
+
+    1- python paper_singlecenter.py --node 5
+    2- python run_all.py --node 5

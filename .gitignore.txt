@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+
+Paper-8*.pdf
+kullanış.txt
+*.docx

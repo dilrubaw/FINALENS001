@@ -1,0 +1,6 @@
+instance,type,n,inst_id,makespan,penalized_objective,feasible,runtime,Q,battery_violation
+singlecenter-104-n175,default,175,104,1069.8152,1069.8152,True,51.7235,60.4195,0.0000
+singlecenter-103-n175,default,175,103,1103.4973,1103.4973,True,160.2904,64.7067,0.0000
+singlecenter-101-n175,default,175,101,1115.5805,1115.5805,True,77.0531,57.7953,0.0000
+singlecenter-102-n175,default,175,102,1074.8172,1074.8172,True,76.0623,62.2593,0.0000
+singlecenter-105-n175,default,175,105,1112.6125,1112.6125,True,93.0464,57.4071,0.0000
